@@ -36,6 +36,8 @@ INFO[0077] OLM has successfully installed "minio-directpv-operator.v4.0.10"
 
 * Deploy DirectPV using the Operator's CRD.
 
+> File: `https://github.com/minio/directpv/blob/master/operator/examples/my-directpv.yaml`
+
 ```
 kubectl apply -f - <<EOF
 apiVersion: charts.quay.io/v1alpha1
