@@ -33,3 +33,33 @@ INFO[0057]   Found ClusterServiceVersion "default/minio-directpv-operator.v4.0.1
 INFO[0077]   Found ClusterServiceVersion "default/minio-directpv-operator.v4.0.10" phase: Succeeded 
 INFO[0077] OLM has successfully installed "minio-directpv-operator.v4.0.10"
 ```
+
+* Deploy DirectPV using the Operator's CRD.
+
+```
+kubectl apply -f - <<EOF
+apiVersion: charts.quay.io/v1alpha1
+kind: DirectPVChart
+metadata:
+  name: directpvchart-sample
+spec:
+  # Default values copied from <project_dir>/helm-charts/directpv-chart/values.yaml
+  affinity: {}
+  fullnameOverride: ""
+  image:
+    pullPolicy: IfNotPresent
+  imagePullSecrets: []
+  nameOverride: ""
+  nodeSelector: {}
+  podAnnotations: {}
+  podSecurityContext: {}
+  replicaCount: 1
+  resources: {}
+  securityContext: {}
+  serviceAccount:
+    annotations: {}
+    create: true
+    name: ""
+  tolerations: []
+EOF
+```
