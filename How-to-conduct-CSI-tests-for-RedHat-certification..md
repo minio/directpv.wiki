@@ -118,3 +118,58 @@ oc config view --raw > kubeconfig.yaml
 
 > `https://github.com/cniackz/directpvcertification/blob/main/manifest.yaml`
 > `https://github.com/cniackz/directpvcertification/blob/main/storageclass.yaml`
+
+* Execute the tests:
+
+```shell
+podman login registry.redhat.io
+podman run --privileged -v `pwd`:/data --rm -it  registry.redhat.io/openshift4/ose-tests sh -c "KUBECONFIG=/data/kubeconfig.yaml TEST_CSI_DRIVER_FILES=/data/manifest.yaml /usr/bin/openshift-tests run openshift/csi --junit-dir /data/results"
+```
+
+> Expected output is:
+
+```shell
+Suite run returned error: 1 fail, 40 pass, 213 skip (6m27s)
+
+Storage Capabilities (guaranteed only on full CSI test suite with 0 fails)
+==========================================================================
+Driver short name:                         directpv
+Driver name:                               [directpv.min.io](http://directpv.min.io/)
+Storage class:                             storageclass.yaml
+Supported OpenShift / CSI features:
+  Persistent volumes:                      true
+  Raw block mode:                          false
+  FSGroup:                                 true
+  Executable files on a volume:            true
+  Volume snapshots:                        false
+  Volume cloning:                          false
+  Use volume from multiple pods on a node: false
+  ReadWriteMany access mode:               false
+  Volume expansion for controller:         false
+  Volume expansion for node:               true
+  Volume limits:                           false
+  Volume can run on single node:           true
+  Topology:                                true
+Supported OpenShift Virtualization features:
+  Raw block VM disks:                      false
+  Live migration:                          false
+  VM snapshots:                            false
+  Storage-assisted cloning:                false
+
+error running options: 1 fail, 40 pass, 213 skip (6m27s)error: 1 fail, 40 pass, 213 skip (6m27s)
+```
+
+* Then compress the results:
+
+```shell
+tar czf results_8.tar.gz results
+```
+
+* Save the results and upload them to the case for John to see.
+
+> Celis normally saves them on this repo, example: 
+> `https://github.com/cniackz/directpvcertification/blob/main/results-6.tar.gz`
+
+### Notable issue:
+
+* Couple of times, we have seen that after executing CSI Tests, cluster becomes unstable and some nodes are unresponsive due to some kubevirt heartbeat; could be related but more root cause is needed.
