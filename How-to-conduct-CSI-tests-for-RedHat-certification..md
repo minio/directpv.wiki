@@ -65,3 +65,23 @@ spec:
   tolerations: []
 EOF
 ```
+
+* Give permissions (wait 5 minutes for service accounts to appear or rollout `Deployment` and `DaemonSet`):
+
+```shell
+$ oc get serviceaccount -n directpv
+NAME              SECRETS   AGE
+builder           1         115s
+default           1         115s
+deployer          1         115s
+directpv-min-io   1         115s
+```
+
+> Service Accounts with permissions:
+
+```shell
+oc adm policy add-scc-to-user privileged -n directpv -z builder
+oc adm policy add-scc-to-user privileged -n directpv -z default
+oc adm policy add-scc-to-user privileged -n directpv -z deployer
+oc adm policy add-scc-to-user privileged -n directpv -z directpv-min-io
+```
