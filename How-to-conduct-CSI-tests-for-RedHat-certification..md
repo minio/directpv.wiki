@@ -85,3 +85,36 @@ oc adm policy add-scc-to-user privileged -n directpv -z default
 oc adm policy add-scc-to-user privileged -n directpv -z deployer
 oc adm policy add-scc-to-user privileged -n directpv -z directpv-min-io
 ```
+
+* Discover and init the drives:
+
+```shell
+kubectl directpv discover
+kubectl directpv init drives.yaml --dangerous
+```
+
+* Be ready to provide volumes:
+
+```shell
+$ kubectl directpv info
+┌──────┬──────────┬───────────┬─────────┬────────┐
+│ NODE │ CAPACITY │ ALLOCATED │ VOLUMES │ DRIVES │
+├──────┼──────────┼───────────┼─────────┼────────┤
+│ • 25 │ 8.1 TiB  │ 0 B       │ 0       │ 7      │
+│ • 26 │ 9.1 TiB  │ 0 B       │ 0       │ 7      │
+│ • 27 │ 9.6 TiB  │ 0 B       │ 0       │ 8      │
+└──────┴──────────┴───────────┴─────────┴────────┘
+
+0 B/27 TiB used, 0 volumes, 22 drives
+```
+
+* In a RHEL Host get the `kubeconfig`:
+
+```shell
+oc config view --raw > kubeconfig.yaml
+```
+
+* Depending on the case: https://rhcert.connect.redhat.com/#/cases/03629102 get these two files below accordingly:
+
+> `https://github.com/cniackz/directpvcertification/blob/main/manifest.yaml`
+> `https://github.com/cniackz/directpvcertification/blob/main/storageclass.yaml`
