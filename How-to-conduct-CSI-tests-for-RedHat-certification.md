@@ -174,6 +174,8 @@ tar czf results_8.tar.gz results
 
 * Couple of times, we have seen that after executing CSI Tests, cluster becomes unstable and some nodes are unresponsive due to some kubevirt heartbeat; could be related but more root cause is needed.
 
+![image](https://github.com/minio/directpv/assets/6667358/50aa6dc7-86b3-4d3b-8ddb-46ccf6750aa3)
+
 ### Other related wikis:
 
 * https://github.com/cniackz/public/wiki/ubuntu-The-CSI-driver-must-be-installed-using-its-Operator
