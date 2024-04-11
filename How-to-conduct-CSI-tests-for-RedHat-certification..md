@@ -6,4 +6,30 @@
 
 ### Steps:
 
-* Installed `DirectPV Helm Operator` with `OLM`:
+* Install `DirectPV Helm Operator` with `OLM`:
+
+  * Use `--insecure-skip-tls-verify=true` if you don't have the certificate of the cluster
+
+```shell
+<oc-login> --insecure-skip-tls-verify=true
+operator-sdk run bundle quay.io/minio/directpv-operator-bundle:v4.0.10
+```
+
+> Expected output is:
+
+```shell
+$ operator-sdk run bundle quay.io/minio/directpv-operator-bundle:v4.0.10
+INFO[0014] Creating a File-Based Catalog of the bundle "quay.io/minio/directpv-operator-bundle:v4.0.10" 
+INFO[0015] Generated a valid File-Based Catalog         
+INFO[0021] Created registry pod: quay-io-minio-directpv-operator-bundle-v4-0-10 
+INFO[0022] Created CatalogSource: minio-directpv-operator-catalog 
+INFO[0022] Created Subscription: minio-directpv-operator-v4-0-10-sub 
+INFO[0051] Approved InstallPlan install-twgx6 for the Subscription: minio-directpv-operator-v4-0-10-sub 
+INFO[0051] Waiting for ClusterServiceVersion "default/minio-directpv-operator.v4.0.10" to reach 'Succeeded' phase 
+INFO[0051]   Waiting for ClusterServiceVersion "default/minio-directpv-operator.v4.0.10" to appear 
+INFO[0054]   Found ClusterServiceVersion "default/minio-directpv-operator.v4.0.10" phase: Pending 
+INFO[0056]   Found ClusterServiceVersion "default/minio-directpv-operator.v4.0.10" phase: InstallReady 
+INFO[0057]   Found ClusterServiceVersion "default/minio-directpv-operator.v4.0.10" phase: Installing 
+INFO[0077]   Found ClusterServiceVersion "default/minio-directpv-operator.v4.0.10" phase: Succeeded 
+INFO[0077] OLM has successfully installed "minio-directpv-operator.v4.0.10"
+```
